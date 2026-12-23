@@ -1,87 +1,38 @@
-# 🫀 Basic Machine Learning Classification: Heart Disease Prediction
+# Heart Disease Classification Using Machine Learning (PBL Project)
 
-مشروع عملي (PBL) لتطبيق خطوات تعلّم الآلة الأساسية (Machine Learning Pipeline) لتصنيف أمراض القلب باستخدام مجموعة بيانات طبية حقيقية (`heart.csv`). تم إنجاز هذا المشروع كجزء من متطلبات مساق **برمجة علم البيانات والذكاء الاصطناعي (508360)** في **جامعة جدارا** – كلية تكنولوجيا المعلومات (قسم الروبوتات والذكاء الاصطناعي)[cite: 1].
+A complete Project-Based Learning (PBL) machine learning classification report and Python implementation developed for **Data Science and Artificial Intelligence Programming (Course Code: 508360)** at **Jadara University** (Faculty of Information Technology, Department of Robotics and Artificial Intelligence, Academic Year/Semester: 2026/2027 – 1st Term, Lecturer: **dr.yazan al-ajlouny**). The project evaluates clinical patient records from `heart.csv` to classify heart disease status (`0 = No disease`, `1 = Disease`) across a **60-mark** rubric (Tasks 1–7).
 
----
+## Dataset Overview (`heart.csv`)
+Clinical attributes include demographic, symptom, vital/lab, ECG/stress-test, and imaging features:
+- `age`, `sex`, `cp` (chest pain type), `trestbps` (resting blood pressure), `chol` (serum cholesterol)
+- `fbs` (fasting blood sugar), `restecg` (resting ECG results), `thalach` (maximum heart rate achieved)
+- `exang` (exercise-induced angina), `oldpeak` (ST depression), `slope` (slope of ST segment)
+- `ca` (number of major vessels), `thal` (thalassemia)
+- **Target:** `target` (`0 = No disease`, `1 = Disease`)
 
-## 📋 معلومات المشروع (Course Information)
+## Pipeline & Tasks Breakdown
+1. **Task 1 — Load the Dataset (5 Marks | ILO: a2):** Loads `heart.csv` with Pandas and prints dataset shape, first 5 rows (`head()`), and structure/types (`info()`).
+2. **Task 2 — Data Exploration & Cleaning (8 Marks | ILO: b1):** Checks for missing values, detects and removes duplicate rows, and documents why data cleaning prevents bias and distortion.
+3. **Task 3 — Data Visualization (7 Marks | ILO: c1):** Plots the target distribution (`No disease` vs. `Disease`) using a labeled chart with a descriptive title.
+4. **Task 4 — Feature Extraction (8 Marks | ILO: a2):** Separates feature matrix `X` from target `y`, encodes target labels into numerical format, and explains why encoding is required.
+5. **Task 5 — Train-Test Split (6 Marks | ILO: a2):** Splits the dataset into 80% training and 20% testing with a fixed `random_state` (paired with feature scaling fitted on training data to avoid leakage).
+6. **Task 6 — Classification Models (12 Marks | ILO: a2):** Implements, trains, predicts, and reports test accuracy for **K-Nearest Neighbors (KNN)** and **Logistic Regression**.
+7. **Task 7 — Performance Comparison & Visualizations (14 Marks | ILOs: b2, c1):**
+   - Stores Accuracy, Precision, Recall, and F1-Score for both models in a single Pandas `DataFrame`.
+   - Plots an accuracy comparison bar chart with value labels on each bar.
+   - Plots a grouped bar chart comparing all four metrics side by side.
+   - Displays both confusion matrices side by side in one figure and identifies which model produces fewer False Negatives (sick patients predicted as healthy).
+   - Plots training vs. test accuracy for both models in one bar chart.
+   - Plots KNN test accuracy across `k = 1` to `20` and marks the best `k`.
+   - Summarizes which model performed better and why (emphasizing clinical recall and False Negative reduction).
 
-* **المساق:** Data Science and Artificial Intelligence Programming[cite: 1]
-* **رمز المساق:** `508360`[cite: 1]
-* **الفصل الدراسي:** الأول – 2026/2027[cite: 1]
-* **إشراف:** Ms. Nada Aljarrah[cite: 1]
-* **المطور:** محمد العباسي[cite: 1] – [GitHub](https://github.com/mohammad-abbasi20)
+## Tech Stack & Deliverables
+- **Languages & Libraries:** Python, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn
+- **Deliverables:** Notebook/script implementation, evaluation charts, and English PBL presentation deck (`12`-slide and `16`-slide versions).
 
----
+## Usage
+1. Place `heart.csv` in the project working directory.
+2. Run the notebook/script cells sequentially from Task 1 through Task 7.
+3. Verify the generated metrics table, confusion matrices, and `k = 1..20` sweep before finalizing the report.
 
-## 🎯 أهداف المشروع (Objectives)
-
-* فهم وتطبيق الخطوات الأساسية لبناء نموذج تعلّم آلة (ML Pipeline)[cite: 1].
-* تحميل واستكشاف مجموعة بيانات حقيقية وتنظيفها من القيم المفقودة والتكرارات[cite: 1].
-* فصل الخصائص (Features) والمتغير المستهدف (Target) وتطبيق الترميز (Encoding)[cite: 1].
-* بناء وتقييم نموذجي تصنيف: **K-Nearest Neighbors (KNN)** و **Logistic Regression**[cite: 1].
-* مقارنة أداء النموذجين باستخدام مقاييس التقييم والرسوم البيانية المختلفة[cite: 1].
-
----
-
-## 📊 مجموعة البيانات (Dataset)
-
-يعتمد المشروع على ملف `heart.csv` الذي يحتوي على قياسات سريرية للمرضى[cite: 1]:
-
-| المتغير (Feature) | الوصف |
-| :--- | :--- |
-| `age` / `sex` | العمر والجنس |
-| `cp` | نوع ألم الصدر (Chest Pain Type) |
-| `trestbps` / `chol` | ضغط الدم أثناء الراحة ومستوى الكوليسترول |
-| `fbs` / `restecg` | سكر الدم الصائم ونتائج تخطيط القلب أثناء الراحة |
-| `thalach` / `exang` | أقصى معدل ضربات قلب والذبحة الصدرية الناتجة عن التمرين |
-| `oldpeak` / `slope` | انخفاض مقطع ST وميله |
-| `ca` / `thal` | عدد الأوعية الدموية الرئيسية وحالة الثلاسيميا |
-| **`target`** | **المتغير المستهدف:** `0` = لا يوجد مرض، `1` = مصاب بالمرض |[cite: 1]
-
----
-
-## 🛠️ المهام المنفذة (Project Pipeline)
-
-1. **تحميل البيانات (Load the Dataset):** قراءة البيانات باستخدام `pandas` وعرض الأبعاد (`shape`)، أول 5 صفوف (`head()`)، ومعلومات الأعمدة (`info()`)[cite: 1].
-2. **استكشاف البيانات وتنظيفها (Data Exploration & Cleaning):** فحص القيم المفقودة (Missing Values) وحذف الصفوف المكررة لضمان جودة ودقة تدريب النماذج[cite: 1].
-3. **تصور البيانات (Data Visualization):** رسم توزيع حالات الإصابة بمرض القلب (مصاب / غير مصاب) باستخدام مخطط مناسب[cite: 1].
-4. **استخراج الخصائص والترميز (Feature Extraction):** فصل المدخلات `X` عن الهدف `y` وتحويل التسميات إلى قيم رقمية (Encoding) لأن خوارزميات تعلّم الآلة تتعامل مع الأرقام فقط[cite: 1].
-5. **تقسيم البيانات (Train-Test Split):** تقسيم البيانات إلى **80%** للتدريب و **20%** للاختبار مع تثبيت `random_state` لضمان إمكانية إعادة الإنتاج (Reproducibility)[cite: 1].
-6. **بناء نماذج التصنيف (Classification Models):** تدريب واختبار نموذجي **KNN** و **Logistic Regression** وحساب دقة كل منهما[cite: 1].
-7. **مقارنة الأداء والتصور البياني (Model Comparison):**
-   * جدول مقارنة يشمل `Accuracy` و `Precision` و `Recall` و `F1-Score`[cite: 1].
-   * مخطط أعمدة (Bar Chart) لمقارنة الدقة ومخطط أعمدة مجمّع (Grouped Bar Chart) للمقاييس الأربعة[cite: 1].
-   * مصفوفات الارتباك (Confusion Matrices) جنباً إلى جنب لتحديد النموذج الأقل في الأخطاء السلبية الكاذبة (False Negatives)[cite: 1].
-   * مقارنة دقة التدريب مقابل دقة الاختبار (Training vs. Test Accuracy)[cite: 1].
-   * مخطط خطي لدقة نموذج KNN لقيم `k` من `1` إلى `20` مع تحديد أفضل قيمة لـ `k`[cite: 1].
-
----
-
-## 📈 ملخص النتائج (Results Summary)
-
-| النموذج (Model) | Accuracy | Precision | Recall | F1-Score |
-| :--- | :---: | :---: | :---: | :---: |
-| **Logistic Regression** | `[أدخل القيمة]` | `[أدخل القيمة]` | `[أدخل القيمة]` | `[أدخل القيمة]` |
-| **KNN (Best k = [القيمة])** | `[أدخل القيمة]` | `[أدخل القيمة]` | `[أدخل القيمة]` | `[أدخل القيمة]` |
-
-> **الاستنتاج:** [اكتب هنا سطرين يوضحان أي نموذج أعطى أداءً أفضل ولماذا، بناءً على الدقة وعدد الحالات السلبية الكاذبة False Negatives][cite: 1].
-
----
-
-## 💻 المكتبات المستخدمة وخطوات التشغيل (How to Run)
-
-### المتطلبات:
-* Python 3.x
-* `pandas`
-* `numpy`
-* `matplotlib` / `seaborn`
-* `scikit-learn`
-
-### التشغيل:
-```bash
-# 1. تثبيت المكتبات
-pip install pandas numpy matplotlib seaborn scikit-learn
-
-# 2. تشغيل الـ Notebook أو ملف البايثون
-jupyter notebook heart_disease_classification.ipynb
+> **Note:** AI assistance was used for the machine learning portion of this project.
